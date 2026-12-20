@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RadLab — Atlante RX, quiz e casi di radiologia</title>
+<meta name="description" content="L'atlante di radiologia di RadLab: radiografie vere con le strutture da toccare, come si esegue ogni proiezione, quiz con punteggio e Case Files. Per studenti di Tecniche di Radiologia Medica.">
+<meta name="theme-color" content="#05080f">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RadLab — Lastre vere, anatomia chiara">
+<meta property="og:description" content="Atlante RX interattivo, quiz con punteggio e Case Files. Gratis, dal telefono.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Anton;src:url(fonts/Anton-Regular.ttf)}
+@font-face{font-family:M;font-weight:500;src:url(fonts/Montserrat-Medium.ttf)}
+@font-face{font-family:M;font-weight:700;src:url(fonts/Montserrat-Bold.ttf)}
+@font-face{font-family:M;font-weight:800;src:url(fonts/Montserrat-ExtraBold.ttf)}
+:root{color-scheme:dark;--bg:#05080f;--bg2:#0b1a2e;--card:#0d1f36;--line:#17355a;--ink:#fff;--mute:#c8d2e0;--cy:#00e5ff;--yel:#ffd666;--pink:#ff78aa;--grn:#78e68c;--ora:#ffa040}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;background:#05080f}
+body{margin:0;background:radial-gradient(1200px 700px at 75% 0,#0b2440,transparent),linear-gradient(180deg,var(--bg),var(--bg2) 50%,var(--bg));color:var(--ink);font:500 16px/1.55 M,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;margin:0;letter-spacing:.3px}
+h1 span,h2 span,h3 span{color:var(--cy);display:block}
+a{color:var(--cy)}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:2px solid var(--cy);background:var(--cy);color:#05080f;font-weight:800;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--cy)}
+.btn.glow{box-shadow:0 0 0 0 rgba(0,229,255,.6);animation:glow 2.4s ease-out infinite}@keyframes glow{70%{box-shadow:0 0 0 14px rgba(0,229,255,0)}100%{box-shadow:0 0 0 0 rgba(0,229,255,0)}}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.view{display:none;animation:in .35s ease}.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:rgba(5,8,15,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;text-decoration:none;flex:none}
+.logo img{height:24px;width:auto;display:block}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav a{color:var(--mute);text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;border-radius:10px;white-space:nowrap}
+nav a.on,nav a:hover{color:#fff;background:var(--card)}
+nav a.on{color:var(--cy)}
+@media(max-width:640px){header .wrap{height:auto;flex-wrap:wrap;padding-block:10px;gap:6px}nav{margin-left:0;width:100%}nav a{font-size:14px;padding:8px 10px}}
+</style>
+<header><div class="wrap">
+<a class="logo" href="#" aria-label="RadLab, home"><img src="img/logo.png" alt="RadLab" width="155" height="27"></a>
+<nav id="nav">
+<a href="#atlante" data-s="atlante">Atlante RX</a>
+<a href="#casi" data-s="casi">Case Files</a>
+<a href="#quiz" data-s="quiz">Quiz</a>
+<a href="#ripasso" data-s="ripasso">Ripasso</a>
+<a href="#in-arrivo" data-s="in-arrivo">In arrivo</a>
+</nav>
+</div></header>
+
+<main>
+
+<style>
+.hero{padding:44px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(44px,7vw,84px)}
+.hero p{color:var(--mute);font-size:18px;max-width:30em;margin:18px 0 26px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.scan{position:relative;border-radius:22px;overflow:hidden;border:2px solid var(--cy);box-shadow:0 0 60px rgba(0,229,255,.18);aspect-ratio:720/779;background:#000}
+.htip{position:absolute;left:12px;right:12px;bottom:66px;z-index:3;padding:10px 14px;border-radius:12px;background:rgba(5,8,15,.88);border:1.5px solid var(--cy);font-size:14px;color:var(--mute)}.htip b{color:#fff;display:block;font-size:15px}
+.hgo{position:absolute;right:12px;bottom:12px;z-index:3;min-height:44px;display:flex;align-items:center;padding:0 16px;border-radius:99px;background:var(--cy);color:#05080f;font-weight:800;text-decoration:none}
+.ping{cursor:pointer;border:0;padding:0;z-index:2}.ping.on{transform:scale(1.4)}
+.scan img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05)}
+.scan::after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--cy);box-shadow:0 0 18px 6px rgba(0,229,255,.55);top:0;animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{0%,100%{top:4%}50%{top:94%}}
+.ping{position:absolute;width:14px;height:14px;margin:-7px;box-shadow:0 0 0 3px rgba(5,8,15,.7);border-radius:50%;background:var(--cy)}
+.ping::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid currentColor;color:var(--cy);animation:pulse 2.4s ease-out infinite;animation-delay:var(--d,0s)}
+.ping b.r{left:auto;right:22px}
+.ping b{position:absolute;left:22px;top:-6px;white-space:nowrap;font-size:13px;font-weight:800;background:rgba(5,8,15,.85);border:1px solid var(--cy);padding:2px 8px;border-radius:8px}
+@keyframes pulse{from{transform:scale(.6);opacity:1}to{transform:scale(2.2);opacity:0}}
+.stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
+.stats div{font-family:Anton;font-size:36px;color:var(--cy);line-height:1}
+.stats small{display:block;font:700 13px M;color:var(--mute);margin-top:4px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scan{max-width:420px;width:100%;margin:0 auto}}
+.band{padding:50px 0;border-top:1px solid var(--line)}
+.band h2{font-size:clamp(32px,4.5vw,48px);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile h3{font-size:19px}.tile div{padding:10px 12px 12px}.tile .tag{font-size:10px}}
+.tile{position:relative;display:block;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);text-decoration:none;color:#fff;transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-3px);border-color:var(--cy)}
+.tile img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:grayscale(1);opacity:.85}
+.tile div{padding:14px 16px 16px}
+.tile h3{font-size:26px}
+.tile small{color:var(--mute);font-weight:700;font-size:13px}
+.tile .tag{position:absolute;z-index:1;top:10px;left:10px;font-size:12px;font-weight:800;background:var(--cy);color:#05080f;padding:3px 9px;border-radius:99px}
+.tile.soon{opacity:.55;pointer-events:none}
+.grp{font-size:24px;margin:26px 0 12px;display:flex;align-items:center;gap:12px}.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+.tile.soon .tag{background:var(--line);color:var(--mute)}
+.lead{color:var(--mute);margin:-8px 0 20px;max-width:40em}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.how div{padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.how b{font-family:Anton;font-size:40px;color:var(--cy);display:block;line-height:1}
+.how h3{font-size:22px;margin:8px 0 6px}
+.how p{margin:0;color:var(--mute)}
+</style>
+<section class="view" id="v-home">
+<div class="hero"><div class="wrap">
+<div>
+<h1>Lastre vere.<span>Anatomia chiara.</span></h1>
+<p>L'atlante di radiologia di RadLab: tocca le strutture sulle radiografie, scopri come si esegue ogni proiezione e mettiti alla prova con i quiz. Fatto per chi studia per l'esame o per il tirocinio.</p>
+<div class="cta"><a class="btn glow" href="#atlante">Apri l'Atlante</a><a class="btn ghost" href="#quiz">Fai un quiz</a></div>
+<div class="stats" id="stats"></div>
+</div>
+<div class="scan" id="heroScan"><img src="img/torace.jpg" alt="Radiografia del torace in proiezione PA"><a class="hgo" href="#torace">Esplora tutto il torace →</a></div>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>I distretti<span>dell'Atlante</span></h2>
+<div id="homeGrid"></div>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>Case Files<span>i casi visti dal tecnico</span></h2>
+<p class="lead">Una lastra, una storia. Trova il problema toccando la radiografia, poi scopri i segni e cosa fa il tecnico.</p>
+<div class="grid" id="homeCases"></div>
+<p style="margin-top:18px"><a class="btn ghost" href="#casi">Tutti i Case Files</a></p>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>Come si usa</h2>
+<div class="how">
+<div><b>1</b><h3>Tocca la lastra</h3><p>Ogni punto ciano è una struttura: toccalo per vedere nome e spiegazione.</p></div>
+<div><b>2</b><h3>Studia la proiezione</h3><p>Posizione, raggio centrale e i controlli che fa ogni tecnico.</p></div>
+<div><b>3</b><h3>Trova la struttura</h3><p>Ti diamo un nome, tu la tocchi sulla lastra. Alla fine hai il punteggio.</p></div>
+</div>
+</div></div>
+</section>
+
+<style>
+.head{padding:36px 0 10px}
+.head h1{font-size:clamp(38px,5.5vw,62px)}
+.head p{color:var(--mute);max-width:42em;margin:12px 0 0}
+.back{display:inline-block;margin-bottom:14px;font-weight:800;text-decoration:none}
+.page{padding-bottom:60px}
+</style>
+<section class="view" id="v-atlante"><div class="wrap page">
+<div class="head"><h1>Atlante RX<span>per distretti</span></h1><p>Radiografie reali, con fonte e licenza. Scegli un distretto: anatomia da toccare, come si esegue l'esame e i criteri di qualità.</p></div>
+<div id="atlasGrid" style="margin-top:8px"></div>
+</div></section>
+
+<style>
+.dist{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:start;margin-top:18px}
+@media(max-width:900px){.dist{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:14px}
+.tabs button.on{border-color:var(--cy);color:var(--cy)}
+.viewer{margin:0 auto;position:relative;border-radius:18px;overflow:hidden;border:2px solid var(--cy);background:#000;touch-action:manipulation;user-select:none}
+.viewer img{width:100%;display:block}
+.dot{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;border:0;padding:0;background:transparent}
+.dot::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--c,var(--cy));box-shadow:0 0 0 3px rgba(5,8,15,.7)}
+.dot::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--c,var(--cy));animation:pulse 2.2s ease-out infinite}
+.dot.on::after{inset:3px}
+.lab{position:absolute;transform:translate(-50%,calc(-100% - 16px));white-space:nowrap;font-size:13px;font-weight:800;background:rgba(5,8,15,.9);border:1.5px solid var(--c,var(--cy));color:#fff;padding:3px 9px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .2s}
+.viewer.all .lab,.lab.on{opacity:1}
+.viewer.find .dot,.viewer.find .lab{display:none}
+.viewer.find .dot.show{display:block}
+.mark{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;border:3px solid var(--pink);pointer-events:none;animation:in .25s}
+.credit{font-size:12px;color:var(--mute);margin-top:6px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tools button{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:14px}
+.tools button.on{border-color:var(--cy);color:var(--cy)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.info{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.info h3{font-size:28px;margin-bottom:6px}
+.info p{margin:0;color:var(--mute)}
+.info .hint{color:var(--mute);font-size:14px}
+.list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.list button{width:100%;text-align:left;min-height:42px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}
+.list button i{width:10px;height:10px;border-radius:50%;flex:none}
+.list button.on{border-color:var(--cy);background:rgba(0,229,255,.08)}
+.findbox{display:none}.findbox.on{display:block}
+.findbox .q{font-family:Anton;font-size:30px;text-transform:uppercase;color:var(--cy);margin:4px 0 8px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;background:var(--cy);transition:width .3s}
+.fb{font-weight:800;min-height:24px}
+.fb.ok{color:var(--grn)}.fb.ko{color:var(--pink)}
+.exec{margin-top:34px}
+.exec h2{font-size:clamp(28px,4vw,40px);margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.cards article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.cards h4{margin:0 0 10px;font:800 13px M;color:var(--cy);text-transform:uppercase;letter-spacing:.4px}
+.cards ul{margin:0;padding-left:18px;color:var(--mute)}
+.cards li{margin:4px 0}
+.cards li b{color:#fff}
+.note{margin-top:14px;padding:16px 18px;border-radius:14px;border:1.5px solid var(--yel);background:rgba(255,214,102,.07)}
+.note b{color:var(--yel)}
+</style>
+<section class="view" id="v-dist"><div class="wrap page">
+<div class="head"><a class="back" href="#atlante">← Tutti i distretti</a><h1 id="dTitle"></h1><p id="dIntro"></p></div>
+<div class="dist">
+<div>
+<div class="tabs" id="dTabs"></div>
+<div class="viewer" id="viewer"><img id="vImg" alt=""></div>
+<div class="credit" id="vCredit"></div>
+<div class="legend" id="vLegend"></div>
+<div class="tools">
+<button id="tAll" aria-pressed="false">Mostra tutti i nomi</button>
+<button id="tFind">Trova la struttura</button>
+</div>
+</div>
+<div>
+<div class="info" id="infoBox"><h3 id="iName">Tocca un punto</h3><p id="iText" class="hint">Ogni punto sulla lastra è una struttura. Toccalo, oppure scegli dalla lista.</p><ul class="list" id="iList"></ul></div>
+<div class="info findbox" id="findBox"><small class="hint">Tocca sulla lastra:</small><div class="q" id="fQ"></div><div class="bar"><i id="fBar"></i></div><div class="fb" id="fFb"></div><div class="tools"><button id="fSkip">Salta</button><button id="fStop">Esci</button></div></div>
+</div>
+</div>
+<div class="exec"><h2 id="eTitle">Come si esegue</h2><div class="cards" id="eCards"></div><div id="eNote"></div></div>
+</div></section>
+
+<style>
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:24px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.qcard h3{font-size:30px}
+.qcard p{margin:0;color:var(--mute);flex:1}
+.qcard .lv{display:flex;gap:6px;flex-wrap:wrap}
+.lv i{font-style:normal;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;border:1.5px solid}
+.qcard.soon{opacity:.55}
+.qcard.ex{border-color:var(--cy);background:linear-gradient(160deg,rgba(0,229,255,.12),var(--card) 55%)}
+.excl{align-self:flex-start;font-size:12px;font-weight:800;background:var(--cy);color:#05080f;padding:3px 10px;border-radius:99px}
+.pf{position:relative;margin:0 auto}.pf img{width:100%;display:block}.ring{position:absolute;width:12%;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid var(--pink);border-radius:50%;box-shadow:0 0 0 3px rgba(5,8,15,.6)}
+.play{max-width:720px;margin:20px auto 0}
+.play .top{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--mute)}
+.play figure{margin:12px 0;border-radius:16px;overflow:hidden;border:2px solid var(--cy);background:#000}
+.play figure img{width:100%;display:block;max-height:440px;object-fit:contain}
+.play figcaption{font-size:12px;color:var(--mute);padding:6px 10px;background:#05080f}
+.play h3{font-size:clamp(26px,4vw,36px);margin:6px 0 14px}
+.opts{display:grid;gap:10px}
+.opts button{min-height:54px;text-align:left;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:700;display:flex;gap:12px;align-items:center}
+.opts button b{width:30px;height:30px;border-radius:50%;background:var(--cy);color:#05080f;display:grid;place-items:center;flex:none}
+.opts button.ok{border-color:var(--grn);background:rgba(120,230,140,.12)}.opts button.ok b{background:var(--grn)}
+.opts button.ko{border-color:var(--pink);background:rgba(255,120,170,.1)}.opts button.ko b{background:var(--pink)}
+.why{margin-top:14px;padding:16px;border-radius:14px;background:var(--card);border-left:4px solid var(--cy);color:var(--mute)}
+.why b{color:#fff}
+.end{text-align:center;padding:30px 0}
+.end .big{font-family:Anton;font-size:96px;color:var(--cy);line-height:1}
+.end p{color:var(--mute)}
+.end .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+</style>
+<section class="view" id="v-quiz"><div class="wrap page">
+<div class="head"><h1>Quiz<span>con punteggio</span></h1><p>Lastre vere, quattro risposte, una sola giusta. Dopo ogni domanda trovi il perché.</p></div>
+<div class="qgrid" id="qGrid"></div>
+</div></section>
+<section class="view" id="v-play"><div class="wrap page"><div class="play" id="play"></div></div></section>
+
+<style>
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 18px}
+.filter input{flex:1 1 240px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:#fff;font:600 16px M;padding:0 14px}
+.rchips{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 20px}
+.rchips button{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:800;font-size:14px;color:var(--mute)}
+.rchips button.on{border-color:var(--cy);color:#05080f;background:var(--cy)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+@media(max-width:600px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.rc header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:static;background:none;border:0;backdrop-filter:none}
+.rc h3{font-size:26px}.rc h3 small{display:block;font:800 12px M;color:var(--cy);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
+.rc header a{font-weight:800;font-size:13px;text-decoration:none;white-space:nowrap;padding-top:4px}
+.rc .ray{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.35)}
+.rc .ray b{flex:none;color:var(--cy);font-size:12px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;padding-top:2px}
+.rc .ray span{color:#fff;font-weight:700;font-size:15px}
+.rc h4{margin:0;font:800 12px M;text-transform:uppercase;letter-spacing:.6px;color:var(--mute)}
+.rc ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:15px;color:var(--mute)}
+.rc li b{color:#fff}
+.rc ul.ok li{padding-left:24px;position:relative}.rc ul.ok li::before{content:"✓";position:absolute;left:0;color:var(--grn);font-weight:800}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--cy);font-weight:800}.stack td:empty{display:none}}
+</style>
+<section class="view" id="v-ripasso"><div class="wrap page">
+<div class="head"><h1>Ripasso<span>in una pagina</span></h1><p>Tutte le proiezioni dell'Atlante: posizione, raggio centrale e controlli di qualità. Da consultare prima dell'esame o del turno.</p></div>
+<div class="filter"><input id="rSearch" type="search" placeholder="Cerca: lombare, C4, inspirazione…" aria-label="Cerca nel ripasso"></div>
+<div class="rchips" id="rChips"></div><div class="rgrid" id="rBody"></div>
+</div></section>
+
+<section class="view" id="v-in-arrivo"><div class="wrap page">
+<div class="head"><h1>In arrivo<span>su RadLab</span></h1><p>Le prossime serie. Escono prima su TikTok, poi arrivano qui.</p></div>
+<div class="qgrid" id="soonGrid"></div>
+</div></section>
+
+<style>
+.cf .tag{background:var(--pink)}
+.tile .lock{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:rgba(5,8,15,.72);font:800 15px M;color:#fff;text-align:center;padding:16px}
+.case{max-width:820px;margin:0 auto}
+.case .kick{font-weight:800;color:var(--pink);letter-spacing:.5px}
+.case h1{font-size:clamp(40px,6vw,66px);margin:6px 0 12px}
+.case .story{color:var(--mute);font-size:18px;margin:0 0 18px}
+.cimg{position:relative;margin:0 auto;border:2px solid var(--cy);border-radius:16px;overflow:hidden;background:#000;cursor:crosshair}
+.cimg img{width:100%;display:block}
+.cimg .ring{border-color:var(--pink);animation:pop .4s ease}
+.cimg .mark{position:absolute;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--yel);box-shadow:0 0 0 3px rgba(5,8,15,.7)}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(.3);opacity:0}}
+.ask{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0}
+.ask b{font-size:17px}
+.reveal{display:none}.reveal.on{display:block;animation:in .35s ease}
+.dx{margin:18px 0;padding:18px 20px;border-radius:16px;background:linear-gradient(160deg,rgba(255,120,170,.14),var(--card) 60%);border:1.5px solid var(--pink)}
+.dx h2{font-size:clamp(30px,4.5vw,44px)}.dx p{margin:8px 0 0;color:var(--mute)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.cgrid article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.cgrid h3{font-size:24px;margin-bottom:8px;color:var(--cy)}
+.cgrid ol,.cgrid ul{margin:0;padding-left:20px;color:var(--mute)}.cgrid li{margin:6px 0}.cgrid li b{color:#fff}
+.src{font-size:13px;color:var(--mute);margin-top:8px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.info h2{font-size:clamp(28px,4vw,40px);margin:34px 0 12px}
+.info p,.info li{color:var(--mute);max-width:46em}
+.info ul{padding-left:20px}
+</style>
+<section class="view" id="v-casi"><div class="wrap page">
+<div class="head"><h1>Case Files<span>i casi visti dal tecnico</span></h1><p>Ogni caso parte da una lastra vera. Tocca la radiografia dove vedi il problema, poi leggi i segni, cosa fa il tecnico e cosa succede dopo. Un nuovo caso ogni settimana su TikTok.</p></div>
+<div class="grid" id="caseGrid"></div>
+</div></section>
+<section class="view" id="v-caso"><div class="wrap page"><div class="case" id="case"></div></div></section>
+<section class="view" id="v-info"><div class="wrap page info">
+<div class="head"><h1>Info<span>e crediti</span></h1><p>Chi siamo, da dove arrivano le radiografie e come trattiamo i tuoi dati.</p></div>
+<h2>Chi siamo</h2>
+<p>RadLab è un progetto di uno studente di Tecniche di Radiologia Medica. Spieghiamo la radiologia dal punto di vista del tecnico, con lastre vere: su TikTok, su Instagram e qui.</p>
+<h2>Avvertenze</h2>
+<p>I contenuti sono a scopo didattico. Non sono indicazioni mediche e non sostituiscono i protocolli del tuo reparto, il tuo tutor o i tuoi docenti. Se trovi un errore scrivici: lo correggiamo.</p>
+<p>Nei Case Files è indicato caso per caso se la storia è reale o se è un esempio costruito intorno a una lastra reale.</p>
+<h2>Crediti delle radiografie</h2>
+<p>Tutte le radiografie vengono da Wikimedia Commons. Le abbiamo ritagliate o adattate al formato del sito. Autori e licenze:</p>
+<ul id="credits"></ul>
+<p>Licenze: <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.it">CC0</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.it">CC BY-SA 3.0</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a>. Font: Anton e Montserrat (SIL Open Font License).</p>
+<h2>Privacy</h2>
+<p>Il sito non usa cookie, non ha pubblicità e non ti chiede dati personali. Non ci sono account: i punteggi dei quiz restano solo sul tuo schermo. Il sito è ospitato da Netlify, che come ogni hosting registra dati tecnici delle visite (per esempio l'indirizzo IP) per farlo funzionare e proteggerlo.</p>
+<h2>Contatti</h2>
+<p>Scrivici in privato su <a href="https://www.instagram.com/radlab.italia">Instagram</a> o su <a href="https://www.tiktok.com/@radlab.it">TikTok</a>.</p>
+</div></section>
+
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+footer p{margin:0;max-width:44em}
+.soc{display:flex;flex-direction:column;gap:10px}.soc a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:12px;color:#fff;text-decoration:none;font-weight:800}.soc a:hover{border-color:var(--cy);color:var(--cy)}.soc svg{width:20px;height:20px}.soc img{align-self:flex-start;margin-bottom:4px}
+</style>
+<footer><div class="wrap">
+<p><b style="color:#fff">RadLab</b> — la radiologia spiegata da chi le lastre le fa. Contenuti a scopo didattico: non sostituiscono le indicazioni del tuo reparto o del tuo tutor. Le radiografie sono di Wikimedia Commons, con l'autore e la licenza sotto ogni immagine.</p>
+<div class="soc"><img src="img/logo.png" alt="RadLab" height="22"><a href="#info">Info, crediti e privacy</a><a href="https://www.tiktok.com/@radlab.it"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z"/></svg>TikTok @radlab.it</a><a href="https://www.instagram.com/radlab.italia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 3.6c2.7 0 3 0 4.1.1 2.7.1 4 1.4 4.1 4.1.1 1.1.1 1.4.1 4.1s0 3-.1 4.1c-.1 2.7-1.4 4-4.1 4.1-1.1.1-1.4.1-4.1.1s-3 0-4.1-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1.1-.1-1.4-.1-4.1s0-3 .1-4.1c.1-2.7 1.4-4 4.1-4.1 1.1-.1 1.4-.1 4.1-.1zM12 2c-2.7 0-3.1 0-4.2.1C4.2 2.2 2.2 4.2 2.1 7.8 2 8.9 2 9.3 2 12s0 3.1.1 4.2c.2 3.6 2.1 5.6 5.7 5.7 1.1.1 1.5.1 4.2.1s3.1 0 4.2-.1c3.6-.2 5.6-2.1 5.7-5.7.1-1.1.1-1.5.1-4.2s0-3.1-.1-4.2C21.8 4.2 19.8 2.2 16.2 2.1 15.1 2 14.7 2 12 2z"/></svg>Instagram @radlab.italia</a></div>
+</div></footer>
+
+<script>
+{
+const C={yel:'var(--yel)',cy:'var(--cy)',grn:'var(--grn)',pink:'var(--pink)',ora:'var(--ora)'};
+const CAT={ossa:['Ossa','yel'],art:['Articolazioni e arco','cy'],aria:['Aria e tessuti','grn'],med:['Cuore e vasi','pink'],cres:['Crescita','pink'],dischi:['Dischi','grn'],seni:['Seni e cavità','cy'],base:['Base cranica','grn'],sut:['Suture e solchi','pink'],ext:['Da sapere','ora']};
+const H='Mikael Häggström, Wikimedia Commons (CC0)';
+const PD='UC San Diego Health, Wikimedia Commons (pubblico dominio)';
+const D=[
+{id:'torace',t:['Torace','in PA'],intro:"La radiografia più fatta in assoluto. In PA il cuore è vicino al detettore, quindi è meno ingrandito.",cover:'torace',
+ views:[{n:'PA',img:'torace',w:720,h:779,cr:'Stillwaterising, Wikimedia Commons (CC0)',pts:[
+  ['Trachea',378,200,'aria',"Colonna d'aria scura al centro. Deve stare in asse con i processi spinosi: se è spostata, il paziente è ruotato o qualcosa la spinge."],
+  ['Colonna toracica',382,110,'ossa',"Le vertebre si intravedono dietro al mediastino: se le vedi fino al cuore, l'esposizione è giusta."],
+  ['Bottone aortico',505,268,'med',"L'arco dell'aorta, a sinistra del paziente (a destra sullo schermo)."],
+  ['Ilo polmonare destro',300,380,'med',"Vasi e bronchi principali che entrano nel polmone. L'ilo sinistro di norma sta un po' più in alto."],
+  ['Margine destro del cuore',318,560,'med',"Formato dall'atrio destro. Deve essere netto."],
+  ['Margine sinistro del cuore',572,560,'med',"Formato dal ventricolo sinistro. Il cuore occupa meno di metà del torace in larghezza (in PA)."],
+  ['Campo polmonare',180,430,'aria',"Scuro perché pieno d'aria, con i vasi che si assottigliano verso la periferia."],
+  ['Costole posteriori',640,200,'ossa',"Si contano sopra il diaframma: 9–10 costole posteriori = buona inspirazione."],
+  ['Emidiaframma destro',165,655,'aria',"Più alto del sinistro per la presenza del fegato sotto."]]}],
+ exec:[['PA in piedi',[['Posizione','petto appoggiato al detettore, mento sollevato'],['Spalle','dorso delle mani sui fianchi, spalle ruotate in avanti: le scapole escono dai polmoni'],['Raggio','perpendicolare, centrato su T7 (angolo inferiore delle scapole)'],['Distanza','180 cm'],['Respiro','apnea dopo inspirazione profonda']]],
+  ['La lastra è fatta bene?',[['Rotazione','clavicole equidistanti dai processi spinosi'],['Inspirazione','9–10 costole posteriori sopra il diaframma'],['Scapole','fuori dai campi polmonari'],['Tutto dentro','apici e seni costofrenici inclusi']]],
+  ['Errori tipici',[['Poca inspirazione','il cuore sembra più grande e le basi si chiudono'],['Paziente ruotato','trachea e mediastino sembrano spostati'],['Scapole dentro','coprono i campi polmonari laterali']]]],
+ note:"<b>Perché PA e non AP?</b> In PA il cuore è vicino al detettore e non viene ingrandito. L'AP si fa a letto o in barella, e lì il cuore sembra più grande."},
+{id:'bacino',t:['Bacino','3 anni vs adulto'],intro:"Lo stesso esame cambia molto con l'età: nel bambino le linee scure non sono fratture, ma cartilagine di crescita.",cover:'bacino',
+ views:[{n:'AP adulto',img:'bacino',w:960,h:834,cr:PD,pts:[
+  ['Ala iliaca',150,230,'ossa',"La parte larga dell'osso iliaco. Le due ali devono avere la stessa larghezza: se no il bacino è ruotato."],
+  ['Sacro',490,300,'ossa',"Al centro, tra le due ali. La sinfisi pubica deve stare sulla sua stessa verticale."],
+  ['Articolazione sacro-iliaca',365,280,'art',"Linea sottile tra sacro e ileo, deve essere simmetrica ai due lati."],
+  ['Testa femorale',760,555,'ossa',"Dentro l'acetabolo. La linea articolare deve essere regolare e uguale dall'altro lato."],
+  ['Grande trocantere',885,640,'ossa',"Deve essere incluso nella lastra, ai due lati."],
+  ['Forame otturatorio',245,660,'art',"I due forami devono avere la stessa forma: è il controllo più rapido della rotazione."],
+  ['Sinfisi pubica',460,720,'art',"Articolazione tra le due ossa pubiche, in asse con il sacro."]]},
+ {n:'AP 3 anni',img:'bacino3',w:960,h:757,cr:PD,pts:[
+  ['Nucleo della testa femorale',230,440,'cres',"Nel bambino la testa del femore è un nucleo osseo separato dal collo: non è una frattura."],
+  ['Cartilagine di accrescimento',240,482,'cres',"La linea scura tra nucleo e collo femorale. Si salda in adolescenza."],
+  ['Cartilagine a Y',650,440,'cres',"Divide l'acetabolo nelle sue tre ossa (ileo, ischio, pube). Poi si salda."],
+  ['Protezione piombata',450,705,'ext',"Oggi molte linee guida la sconsigliano di routine (AAPM 2019): se copre l'anatomia, la lastra va rifatta. Segui il protocollo del tuo reparto."]]}],
+ exec:[['AP del bacino',[['Posizione','supino, arti inferiori estesi'],['Piedi','intraruotati di 15°: il collo del femore si vede di profilo'],['Raggio','perpendicolare, a metà tra le spine iliache anteriori superiori e la sinfisi pubica']]],
+  ['La lastra è fatta bene?',[['Simmetria','ali iliache e forami otturatori uguali'],['Asse','sinfisi in linea con il sacro'],['Piccoli trocanteri','appena visibili: i piedi erano intraruotati'],['Tutto dentro','creste iliache e grandi trocanteri']]],
+  ['Nel bambino',[['Linee scure','sono cartilagini di crescita, non fratture'],['Dubbio?','si confronta con il lato opposto'],['Dose','collimazione stretta, una sola esposizione']]]],
+ note:"<b>Piedi non intraruotati?</b> Il collo del femore si accorcia e i piccoli trocanteri si vedono troppo: è l'errore più comune sul bacino."},
+{id:'cervicale',t:['Colonna','cervicale'],intro:"Tre proiezioni: laterale, AP e bocca aperta. Nel trauma si parte sempre dalla laterale.",cover:'cerv_ll',
+ views:[{n:'Laterale',img:'cerv_ll',w:800,h:1261,cr:PD,pts:[
+  ['Arco anteriore di C1',268,235,'art',"L'atlante non ha corpo: davanti si vede solo il suo arco anteriore."],
+  ['Dente e corpo di C2',330,380,'ossa',"L'epistrofeo, con il dente che sale dietro l'arco di C1."],
+  ['Processo spinoso di C2',565,505,'art',"Il più grande della cervicale alta."],
+  ['Corpo vertebrale',305,695,'ossa',"I corpi devono essere allineati in una curva dolce, senza scalini."],
+  ['Spazio discale',315,760,'dischi',"Spazi regolari e simili tra loro."],
+  ['Tessuti prevertebrali',240,680,'aria',"Lo spessore davanti ai corpi. Se aumenta nel trauma, può esserci un ematoma."],
+  ['Faccette articolari',410,690,'art',"Devono sovrapporsi come tegole: la mandibola sovrapposta conferma che non c'è rotazione."],
+  ['C7',362,1085,'ext',"Va sempre vista fino alla giunzione con T1. Se le spalle la coprono, la lastra è incompleta."]]},
+ {n:'AP',img:'cerv_ap',w:800,h:1249,cr:PD,pts:[
+  ['Mandibola',470,175,'ossa',"In alto copre C1–C2: per quelle serve la bocca aperta."],
+  ['Corpo vertebrale',500,540,'ossa',"Corpi da C3 a C7, con gli spazi aperti grazie al raggio inclinato."],
+  ['Trachea',495,660,'aria',"In asse con la colonna."],
+  ['Processo spinoso',490,800,'art',"Al centro dei corpi: niente rotazione."],
+  ['Apice polmonare',250,960,'aria',"In basso ai lati."]]},
+ {n:'Bocca aperta',img:'cerv_od',w:800,h:693,cr:PD,pts:[
+  ['Dente di C2',460,290,'ossa',"Il motivo di questa proiezione: deve essere libero, non coperto da incisivi o occipite."],
+  ['Massa laterale di C1',345,300,'ossa',"Ai lati del dente."],
+  ['Articolazione C1–C2',360,345,'art',"Spazi uguali ai due lati del dente = testa dritta."],
+  ['Corpo di C2',460,460,'ossa',"Sotto il dente."],
+  ['Denti',250,530,'ext',"Gli incisivi non devono sovrapporsi al dente di C2."]]}],
+ exec:[['Laterale',[['Posizione','in piedi o seduto, di lato; spalle abbassate (pesi alle mani)'],['Raggio','orizzontale, su C4 (altezza della cartilagine tiroidea)'],['Distanza','150–180 cm']]],
+  ['AP e bocca aperta',[['AP','raggio inclinato 15–20° in direzione craniale, su C4'],['Bocca aperta','apertura massima, incisivi superiori e occipite allineati'],['Raggio','al centro della bocca aperta']]],
+  ['La lastra è fatta bene?',[['Laterale','da C1 a C7, fino a T1'],['Rotazione','i due rami della mandibola coincidono'],['AP','spinosi al centro, trachea in asse'],['Bocca aperta','dente libero, spazi laterali simmetrici']]]],
+ note:"<b>Trauma?</b> Collare in sede e niente movimenti: si parte dalla laterale, senza mai ruotare o flettere la testa. Se C7 non si vede: spalle in basso o proiezione del nuotatore."},
+{id:'lombare',t:['Colonna','lombare'],intro:"AP e laterale, con le ginocchia flesse per ridurre la lordosi e aprire i dischi.",cover:'lomb_ap',
+ views:[{n:'AP',img:'lomb_ap',w:513,h:913,cr:'Couraco, Wikimedia Commons (CC BY-SA 3.0), modificata',pts:[
+  ['Corpo vertebrale',305,397,'ossa',"I corpi lombari sono i più grandi della colonna."],
+  ['Peduncolo',205,293,'art',"Gli «occhi» della vertebra: devono essere simmetrici rispetto ai bordi."],
+  ['Processo spinoso',266,300,'art',"Al centro del corpo: niente rotazione."],
+  ['Processo trasverso',158,383,'art',"In L3 sono i più lunghi."],
+  ['Spazio discale',276,448,'dischi',"Aperto se il raggio è centrato bene."],
+  ['Ombra dello psoas',405,420,'aria',"Il bordo del muscolo psoas. Se non si vede, va segnalato."],
+  ['Ala iliaca',470,640,'ossa',"Le creste iliache sono a livello L4–L5."],
+  ['Sacro-iliaca',170,690,'art',"Deve essere inclusa in basso."],
+  ['Sacro',285,705,'ossa',"Chiude la lastra in basso."],
+  ['Gas nel colon',445,150,'ext',"Il gas intestinale si sovrappone alle vertebre: attenzione a non scambiarlo per una lesione."]]},
+ {n:'Laterale',img:'lomb_ll',w:520,h:909,cr:'Couraco, Wikimedia Commons (CC BY-SA 3.0), modificata',pts:[
+  ['Corpo vertebrale',362,470,'ossa',"Muro anteriore e posteriore dei corpi formano due curve dolci."],
+  ['Spazio discale',382,525,'dischi',"Piatti vertebrali sovrapposti, senza doppi contorni."],
+  ['Forame intervertebrale',240,415,'art',"Da dove escono le radici nervose: deve essere aperto."],
+  ['Processo spinoso',178,555,'art',"Dietro, verso la schiena."],
+  ['Osteofita',425,428,'ext',"Un «becco» osseo sul bordo del corpo: segno dell'età. L'ernia in RX non si vede."],
+  ['Sacro',300,820,'ossa',"In basso, da includere."]]}],
+ exec:[['AP',[['Posizione','supino, ginocchia flesse: la lordosi si appoggia al tavolo'],['Raggio','perpendicolare su L3 (margine costale inferiore), sulla linea mediana']]],
+  ['Laterale',[['Posizione','decubito laterale, ginocchia flesse, colonna parallela al tavolo'],['Raggio','perpendicolare su L3, sui corpi vertebrali']]],
+  ['La lastra è fatta bene?',[['AP','spinosi al centro dei corpi, peduncoli simmetrici'],['LL','piatti sovrapposti, niente doppi contorni'],['LL','forami aperti, da T12 al sacro']]]],
+ note:"<b>Come conto le vertebre?</b> T12 è l'ultima con la costola, L3 ha i processi trasversi più lunghi, le creste iliache stanno a L4–L5."},
+{id:'cranio',t:['Cranio','frontale e laterale'],intro:"Frontale (PA) e laterale. E una macchia che non è un osso: i capelli.",cover:'cranio_pa',
+ views:[{n:'Frontale (PA)',img:'cranio_pa',w:1007,h:1099,cr:'Hellerhoff, Wikimedia Commons (CC BY-SA 4.0), modificata',pts:[
+  ['Osso frontale',330,230,'ossa',"La fronte, in alto."],
+  ['Seno frontale',495,580,'seni',"Cavità piena d'aria sopra le orbite."],
+  ['Orbita',700,700,'ossa',"Le due orbite devono essere alla stessa distanza dal bordo del cranio: niente rotazione."],
+  ['Setto nasale',500,800,'seni',"Al centro, sulla linea mediana."],
+  ['Rocca petrosa',760,818,'ossa',"A 0° riempie le orbite; con 15° caudali scende nel terzo inferiore."],
+  ['Mastoide',110,760,'ossa',"Dietro l'orecchio, ai lati."],
+  ['Seno mascellare',235,985,'seni',"Sotto le orbite, ai lati del naso."],
+  ['Treccia raccolta',605,390,'ext',"Sembra una lesione, è un artefatto: capelli sciolti e fermagli tolti prima di scattare."]]},
+ {n:'Laterale',img:'cranio_ll',w:1092,h:1078,cr:'Hellerhoff, Wikimedia Commons (CC BY-SA 3.0), modificata',pts:[
+  ['Osso parietale',430,170,'ossa',"La volta del cranio, in alto."],
+  ['Osso frontale',860,230,'ossa',"Davanti."],
+  ['Osso occipitale',150,470,'ossa',"Dietro."],
+  ['Seno frontale',966,386,'seni',"Davanti, sopra le orbite."],
+  ['Sella turcica',642,529,'base',"La «casa» dell'ipofisi. Sulla laterale deve essere di profilo, senza doppi contorni."],
+  ['Seno sfenoidale',712,552,'seni',"Sotto la sella turcica."],
+  ['Sutura coronale',652,220,'sut',"Linea dentellata, sempre nello stesso punto: non è una frattura."],
+  ['Solchi vascolari',412,274,'sut',"Si ramificano e si assottigliano: non sono fratture."],
+  ['Mastoide',410,650,'ossa',"Dietro il condotto uditivo."],
+  ['Mandibola',780,960,'ossa',"In basso. I due rami devono sovrapporsi."]]}],
+ exec:[['Frontale (PA)',[['Posizione','fronte e naso al detettore, linea orbito-meatale perpendicolare'],['Raggio','esce al nasion, perpendicolare (0°)'],['Variante','15° caudali: rocche nel terzo inferiore delle orbite']]],
+  ['Laterale',[['Posizione','piano sagittale parallelo al detettore, linea interpupillare perpendicolare'],['Raggio','5 cm sopra il meato acustico esterno'],['Lato','quello in esame appoggiato al detettore']]],
+  ['La lastra è fatta bene?',[['PA','stessa distanza orbita-bordo ai due lati'],['PA a 0°','rocche dentro le orbite'],['LL','tetti orbitari, rami mandibolari e meati sovrapposti'],['LL','sella turcica di profilo']]]],
+ note:"<b>Perché PA e non AP?</b> Le orbite sono vicine al detettore: meno ingrandite e meno dose al cristallino. <b>Frattura o sutura?</b> La frattura è una linea netta, nera e dritta; la sutura è dentellata."},
+{id:'ginocchio',t:['Ginocchio','AP e laterale'],intro:"AP e laterale con le stesse regole di sempre: rotula al centro in AP, condili sovrapposti in laterale.",cover:'knee_ap',
+ views:[{n:'AP',img:'knee_ap',w:670,h:750,cr:H,pts:[
+  ['Femore',320,60,'ossa',"La diafisi distale del femore, in alto."],
+  ['Rotula (sovrapposta)',310,210,'ossa',"In AP si vede attraverso il femore. Deve stare al centro: se è spostata, il ginocchio è ruotato."],
+  ['Condilo femorale laterale',170,310,'ossa',"Dal lato del perone."],
+  ['Condilo femorale mediale',480,320,'ossa',"Dal lato interno."],
+  ['Spine tibiali',330,372,'ossa',"L'eminenza intercondiloidea, al centro del piatto tibiale."],
+  ['Spazio articolare',450,410,'art',"Lo spazio tra femore e tibia: deve essere aperto e simile ai due lati."],
+  ['Piatto tibiale',300,435,'ossa',"La superficie superiore della tibia."],
+  ['Testa del perone',140,530,'ossa',"In parte sovrapposta alla tibia: è normale in AP."],
+  ['Tibia',330,650,'ossa',"La diafisi prossimale della tibia."]]},
+ {n:'Laterale',img:'knee_ll',w:702,h:750,cr:H,pts:[
+  ['Rotula',115,290,'ossa',"Di profilo, davanti al femore."],
+  ['Articolazione femoro-rotulea',175,290,'art',"Lo spazio tra rotula e femore: in laterale deve essere aperto."],
+  ['Femore',360,80,'ossa',"La diafisi del femore."],
+  ['Condili femorali',380,320,'ossa',"In una laterale fatta bene i due condili si sovrappongono."],
+  ['Grasso di Hoffa',215,410,'aria',"Il cuscinetto adiposo sotto la rotula."],
+  ['Spazio femoro-tibiale',360,405,'art',"Tra condili e piatto tibiale."],
+  ['Piatto tibiale',410,428,'ossa',"La superficie articolare della tibia."],
+  ['Tuberosità tibiale',265,520,'ossa',"Dove si inserisce il tendine rotuleo."],
+  ['Testa del perone',520,525,'ossa',"Dietro, sovrapposta alla tibia."]]}],
+ exec:[['AP',[['Posizione','supino, arto esteso, rotula al centro (piede appena intraruotato)'],['Raggio','perpendicolare, 1 cm sotto l\'apice della rotula']]],
+  ['Laterale',[['Posizione','decubito laterale sul lato in esame, ginocchio flesso di 20–30°'],['Raggio','5° in direzione craniale, sull\'interlinea articolare']]],
+  ['La lastra è fatta bene?',[['AP','rotula al centro, spazio articolare aperto'],['AP','testa del perone in parte sovrapposta alla tibia'],['LL','condili femorali sovrapposti'],['LL','articolazione femoro-rotulea aperta']]]],
+ note:"<b>Perché 5° craniali in laterale?</b> Il condilo mediale è più basso del laterale: senza inclinazione i due condili non si sovrappongono."},
+{id:'caviglia',t:['Caviglia','AP e laterale'],intro:"La caviglia più la base del 5° metatarso: una frattura che si scambia spesso per una distorsione.",cover:'ankle_ap',
+ views:[{n:'AP',img:'ankle_ap',w:536,h:600,cr:H,pts:[
+  ['Tibia',220,60,'ossa',"La parte distale della tibia."],
+  ['Perone',430,80,'ossa',"Laterale, più sottile."],
+  ['Malleolo mediale',90,250,'ossa',"La punta interna della tibia."],
+  ['Malleolo laterale',440,300,'ossa',"La punta del perone: scende più in basso del mediale."],
+  ['Spazio tibio-astragalico',260,205,'art',"Lo spazio articolare sopra l'astragalo: deve essere uniforme."],
+  ['Astragalo',240,265,'ossa',"Il talo, incastrato nel mortaio tra i due malleoli."]]},
+ {n:'Laterale',img:'ankle_ll',w:666,h:600,cr:H,pts:[
+  ['Tibia',280,60,'ossa',"In alto, con il perone sovrapposto dietro."],
+  ['Spazio tibio-astragalico',280,165,'art',"Tra tibia e cupola dell'astragalo."],
+  ['Astragalo',290,220,'ossa',"La cupola (troclea) dell'astragalo, di profilo."],
+  ['Navicolare',85,310,'ossa',"Davanti all'astragalo."],
+  ['Seno del tarso',215,372,'aria',"Lo spazio tra astragalo e calcagno."],
+  ['Calcagno',480,440,'ossa',"Il tallone."],
+  ['Triangolo di Kager',520,235,'aria',"Il grasso davanti al tendine d'Achille: se si riempie, pensa a un problema del tendine."]]}],
+ exec:[['AP e mortaio',[['Posizione','supino, piede a 90°'],['AP','raggio perpendicolare, a metà tra i due malleoli'],['Mortaio','piede intraruotato di 15–20°: si apre tutto lo spazio articolare']]],
+  ['Laterale',[['Posizione','decubito laterale, piede a 90°'],['Raggio','perpendicolare, sul malleolo mediale'],['Includi','la base del 5° metatarso']]],
+  ['La lastra è fatta bene?',[['AP','perone in parte sovrapposto alla tibia'],['Mortaio','spazio articolare uniforme su tutti i lati'],['LL','perone sul terzo posteriore della tibia'],['LL','base del 5° metatarso inclusa']]]],
+ note:"<b>Perché il piede a 90°?</b> Con il piede in flessione plantare l'astragalo si sposta e lo spazio articolare sembra irregolare."},
+{id:'spalla',t:['Spalla','Grashey e Y'],intro:"La Grashey apre l'articolazione, la Y dice se la testa è al suo posto.",cover:'sh_ap',
+ views:[{n:'Grashey',img:'sh_ap',w:782,h:600,cr:H,pts:[
+  ['Acromion',350,150,'ossa',"Il «tetto» della spalla, parte della scapola."],
+  ['Articolazione acromion-claveare',605,110,'art',"Tra acromion e clavicola: i bordi devono essere allineati."],
+  ['Clavicola',700,120,'ossa',"L'estremità laterale della clavicola."],
+  ['Testa omerale',360,330,'ossa',"Rotonda, appoggiata alla glenoide."],
+  ['Grande tuberosità',235,320,'ossa',"Il trochite, sul lato esterno della testa."],
+  ['Spazio gleno-omerale',520,340,'art',"In una Grashey fatta bene è aperto: testa e glenoide non si sovrappongono."],
+  ['Collo chirurgico',300,520,'ossa',"Sotto la testa: la sede tipica delle fratture nell'anziano."]]},
+ {n:'Y',img:'sh_y',w:782,h:600,cr:H,pts:[
+  ['Acromion',255,125,'ossa',"Il braccio posteriore della Y."],
+  ['Processo coracoideo',515,140,'ossa',"Il braccio anteriore della Y."],
+  ['Clavicola',470,30,'ossa',"In alto."],
+  ['Testa omerale',340,280,'ossa',"Deve stare al centro della Y. Se è davanti, sotto la coracoide: lussazione anteriore."],
+  ['Corpo della scapola',425,450,'ossa',"La gamba della Y, di profilo."],
+  ['Diafisi omerale',330,480,'ossa',"L'omero che scende."],
+  ['Coste',700,300,'ossa',"Il torace sullo sfondo."]]}],
+ exec:[['Grashey (AP vera)',[['Posizione','paziente ruotato di 35–45° verso il lato in esame: la scapola diventa parallela al detettore'],['Raggio','perpendicolare, sull\'articolazione gleno-omerale']]],
+  ['Proiezione a Y',[['Posizione','obliqua anteriore di 45–60°, lato in esame al detettore'],['Scapola','corpo perpendicolare al detettore, di profilo'],['Raggio','sull\'articolazione gleno-omerale']]],
+  ['La lastra è fatta bene?',[['Grashey','spazio gleno-omerale aperto, glenoide di profilo'],['Y','corpo della scapola sottile, a forma di Y'],['Y','testa omerale al centro della Y']]]],
+ note:"<b>Sospetta lussazione?</b> La Y la conferma: se la testa non è al centro della Y, non è al suo posto."},
+{id:'gomito',t:['Gomito','in laterale'],intro:"Una lastra che sembra semplice, ma è quella dove si nascondono le fratture: si legge dai cerchi e dai cuscinetti adiposi.",cover:'elbow',
+ views:[{n:'Laterale',img:'elbow',w:1086,h:1103,cr:H,pts:[
+  ['Omero',790,630,'ossa',"L'osso del braccio: in laterale la parte distale si allarga verso l'articolazione."],
+  ['Capitello e troclea',740,810,'art',"Le due superfici articolari dell'omero. In una laterale vera formano cerchi concentrici."],
+  ['Testa del radio',640,770,'ossa',"Si articola con il capitello. L'asse del radio deve puntare sempre al capitello."],
+  ['Radio',480,800,'ossa',"L'osso dell'avambraccio dal lato del pollice."],
+  ['Ulna',480,960,'ossa',"L'osso dell'avambraccio dal lato del mignolo."],
+  ['Olecrano',840,950,'ossa',"La punta del gomito: la parte dell'ulna che si sente sotto la pelle."],
+  ['Sede del cuscinetto posteriore',895,725,'ext',"Qui, nella fossa olecranica, c'è un cuscinetto di grasso. In un gomito sano a 90° non si vede: se si vede, c'è versamento."]]}],
+ exec:[['Laterale',[['Posizione',"Gomito flesso a 90°, pollice verso l'alto"],['Piano',"Spalla abbassata: omero e avambraccio sullo stesso piano"],['Raggio',"Perpendicolare, sull'epicondilo laterale"]]],
+  ['AP',[['Posizione',"Braccio esteso, mano supinata"],['Raggio',"Sulla piega del gomito"]]],
+  ['La lastra è fatta bene?',[['Cerchi concentrici','capitello e troclea sovrapposti'],['90° esatti','omero e avambraccio ad angolo retto'],['Nessun doppio contorno','tutto sullo stesso piano'],['Tessuti molli','si leggono i cuscinetti adiposi']]]],
+ note:"<b>Due linee da tecnico:</b> la linea omerale anteriore passa per il terzo medio del capitello; l'asse del radio punta al capitello in ogni proiezione."},
+{id:'mano',t:['Mano','in PA'],intro:"Dita, metacarpi e carpo. Più un ossicino che non è una frattura.",cover:'hand',
+ views:[{n:'PA',img:'hand',w:782,h:1109,cr:H,pts:[
+  ['Falange distale',350,60,'ossa',"L'ultima falange del dito medio."],
+  ['Falange media',350,190,'ossa',"Il pollice non ce l'ha: ha solo due falangi."],
+  ['Articolazione interfalangea prossimale',345,255,'art',"Spazio aperto e regolare: le dita non sono ruotate."],
+  ['Falange prossimale',345,370,'ossa',"La prima falange."],
+  ['Articolazione metacarpo-falangea',335,478,'art',"Le «nocche»."],
+  ['Terzo metacarpo',320,640,'ossa',"Il raggio centrale passa sulla sua testa (3ª MCF)."],
+  ['Quinto metacarpo',180,650,'ossa',"Dal lato del mignolo: il suo collo è la sede della frattura del pugile."],
+  ['Primo metacarpo',510,770,'ossa',"Il metacarpo del pollice."],
+  ['Sesamoide',530,685,'ext',"Ossicino normale vicino alla MCF del pollice: non è una frattura."],
+  ['Trapezio',405,840,'ossa',"Alla base del pollice."],
+  ['Scafoide',345,895,'ossa',"Il più fratturato del carpo, dopo una caduta sulla mano tesa."],
+  ['Radio',300,1050,'ossa',"Dal lato del pollice."],
+  ['Ulna',180,1040,'ossa',"Dal lato del mignolo."]]}],
+ exec:[['PA',[['Posizione','palmo sul detettore, dita leggermente divaricate'],['Raggio','perpendicolare, sulla 3ª articolazione metacarpo-falangea'],['Includi','dalle punte delle dita al radio distale']]],
+  ['Obliqua',[['Posizione','mano ruotata di 45°, lato del pollice sollevato'],['A cosa serve','separa i metacarpi che in PA si sovrappongono']]],
+  ['La lastra è fatta bene?',[['Dita','divaricate, nessuna sovrapposizione'],['Rotazione','falangi con concavità simmetriche ai due lati'],['Metacarpi','separati, tranne le basi'],['Tutto dentro','carpo e radio distale inclusi']]]],
+ note:"<b>Nel trauma sono tre:</b> PA, obliqua e laterale. Una sola proiezione può nascondere una frattura spostata."}
+];
+const SOON_D=[];
+const GR=[['Testa e colonna',['cranio','cervicale','lombare']],['Torace',['torace']],['Arto superiore',['spalla','gomito','mano']],['Bacino e arto inferiore',['bacino','ginocchio','caviglia']]];const ORD=['torace',...GR.flatMap(g=>g[1]).filter(x=>x!=='torace')];D.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id));
+const QZ=[
+
+{id:'posizionamento',ex:1,t:['Posizionamento','e raggio'],d:"Sei il tecnico: dove centri, come posizioni, perché. Una domanda per distretto.",q:[
+ ['torace','Stillwaterising, Wikimedia Commons (CC0)','facile',"Torace PA: dove si centra il raggio?",['C7','T7','L1','Sullo sterno'],1,"Su T7, circa all'angolo inferiore delle scapole: così entrano sia gli apici sia i seni costofrenici."],
+ ['bacino',PD,'facile',"Bacino AP: perché i piedi intraruotati di 15°?",['Per comodità del paziente','Per vedere meglio il sacro','Per mettere di profilo il collo del femore','Per ridurre la dose'],2,"Con i piedi intraruotati il collo del femore non si accorcia e i piccoli trocanteri si vedono appena."],
+ ['knee_ll',H,'media',"Ginocchio laterale: perché il raggio ha 5° craniali?",['Per sovrapporre i condili femorali','Per vedere meglio la rotula','Per ridurre la dose','Per aprire lo spazio femoro-tibiale'],0,"Il condilo mediale è più basso del laterale: senza inclinazione i due condili non si sovrappongono."],
+ ['ankle_ap',H,'media',"Caviglia: a cosa serve la proiezione del mortaio?",['A vedere il calcagno','Ad aprire tutto lo spazio articolare','A studiare il perone','A vedere la base del 5° metatarso'],1,"Con il piede intraruotato di 15–20° lo spazio tra astragalo, tibia e perone si vede uniforme su tutti i lati."],
+ ['cerv_ll',PD,'tecnico',"Cervicale nel trauma: da quale proiezione parti?",["Dalla laterale, senza muovere la testa",'Dalla bocca aperta','Dalle oblique',"Dall'AP con il collo flesso"],0,"Collare in sede, niente movimenti: la laterale si fa per prima, senza ruotare né flettere la testa."],
+ ['sh_y',H,'tecnico',"Spalla: a cosa serve la proiezione a Y?",['A misurare la clavicola','A vedere se la testa omerale è al suo posto','A studiare i polmoni','Ad aprire lo spazio gleno-omerale'],1,"La testa deve stare al centro della Y: se è davanti, sotto la coracoide, è una lussazione anteriore. Lo spazio aperto si vede nella Grashey."]]},
+{id:'punto',ex:1,t:["Cos'è","il punto?"],d:"Un cerchio sulla lastra, quattro nomi. Riconosci la struttura.",q:[
+ ['cranio_ll','Hellerhoff, Wikimedia Commons (CC BY-SA 3.0)','facile',"Cranio laterale: cos'è nel cerchio?",['Seno sfenoidale','Sella turcica','Mastoide','Sutura coronale'],1,"La sella turcica, la «casa» dell'ipofisi. In una laterale fatta bene è di profilo, senza doppi contorni.",[1092,1078,642,529]],
+ ['knee_ap',H,'facile',"Ginocchio AP: cos'è nel cerchio?",['Condilo laterale','Rotula','Testa del perone','Spina tibiale'],2,"La testa del perone: in AP è normale che sia in parte sovrapposta alla tibia.",[670,750,140,530]],
+ ['lomb_ap','Couraco, Wikimedia Commons (CC BY-SA 3.0)','media',"Lombare AP: cos'è nel cerchio?",['Processo spinoso','Processo trasverso','Disco','Peduncolo'],3,"Il peduncolo: gli «occhi» della vertebra. Devono essere simmetrici rispetto ai bordi del corpo.",[513,913,205,293]],
+ ['cerv_od',PD,'media',"Bocca aperta: cos'è nel cerchio?",['Dente di C2','Arco di C1','Corpo di C3','Mandibola'],0,"Il dente di C2: è il motivo di questa proiezione. Deve essere libero, con spazi uguali ai lati.",[800,693,460,290]],
+ ['hand',H,'tecnico',"Mano PA: cos'è nel cerchio?",['Frattura del pollice','Corpo estraneo','Trapezio','Sesamoide'],3,"Un sesamoide: ossicino normale vicino alla metacarpo-falangea del pollice. Non va scambiato per una frattura.",[782,1109,530,685]],
+ ['ankle_ll',H,'tecnico',"Caviglia laterale: cos'è nel cerchio?",['Calcagno','Navicolare','Astragalo','Cuboide'],2,"L'astragalo, con la sua cupola sotto la tibia. Lo spazio tibio-astragalico deve essere uniforme.",[666,600,290,220]]]},
+{id:'gamba',t:['Bacino e','arto inferiore'],d:"Il quiz della settimana #4: cinque lastre dal bacino alla caviglia.",q:[
+ ['knee_ll',H,'facile',"Ginocchio. Che proiezione è?",['AP','Obliqua','Laterale','Assiale di rotula'],2,"Rotula di profilo davanti al femore e condili femorali sovrapposti: è la laterale."],
+ ['ankle_ll',H,'facile',"Caviglia laterale: che osso c'è nel cerchio?",['Astragalo','Cuboide','Navicolare','Calcagno'],3,"Il calcagno: l'osso del tallone, il più grande del piede. Sta sotto l'astragalo.",[666,600,450,440]],
+ ['bacino3',PD,'media',"Bacino, 3 anni: cosa c'è nel cerchio?",['Una frattura','Cartilagine di accrescimento','Un artefatto','Una lussazione'],1,"A 3 anni le ossa non sono ancora saldate: le linee scure sono cartilagine che cresce.",[960,757,238,462]],
+ ['knee_ap',H,'tecnico',"Ginocchio AP: il perone si articola con…",['La tibia','Il femore','La rotula','Il femore e la tibia'],0,"Il perone si articola con la tibia e non arriva al femore: non fa parte dell'articolazione del ginocchio.",[670,750,100,610]],
+ ['knee_ll',H,'tecnico',"Ginocchio laterale: di quanto si flette?",['Disteso, a 0°','20–30°','90°','Al massimo possibile'],1,"20–30° è la flessione standard della laterale di ginocchio."]]},
+{id:'arto',t:['Arto','superiore'],d:"Cinque lastre vere, dalla clavicola al gomito.",q:[
+ ['q_clav','Nevit Dilmen, Wikimedia Commons (CC BY-SA 3.0)','facile',"Cade dalla bici. Cosa si è rotto?",['Scapola','Clavicola','Omero','Prima costola'],1,"Terzo medio della clavicola: la sede più comune. Il moncone esterno scende per il peso del braccio."],
+ ['q_boxer','Hellerhoff, Wikimedia Commons (CC BY-SA 3.0)','facile',"Pugno contro il muro. Quale osso?",['Scafoide','1° metacarpo','5° metacarpo','Falange del mignolo'],2,"Collo del 5° metacarpo: la «frattura del pugile». La testa si piega verso il palmo."],
+ ['q_colles','Lucien Monfils, Wikimedia Commons (CC BY-SA 4.0)','media',"Cade sulla mano tesa. Che frattura è?",['Colles','Smith','Scafoide','Monteggia'],0,"Radio distale con il frammento spostato verso il dorso. Se fosse verso il palmo sarebbe una Smith."],
+ ['q_gomito','Mikael Häggström, Wikimedia Commons (CC0)','tecnico',"Gomito in laterale: quando è fatta bene?",['Radio e ulna ben separati','Epicondili sovrapposti','Gomito disteso a 180°','Avambraccio in pronazione'],1,"Epicondili sovrapposti: troclea e capitello formano cerchi concentrici. Gomito a 90°, pollice in alto."],
+ ['q_fat','J. Heilman, Wikimedia Commons (CC BY-SA 4.0)','tecnico',"Dopo una caduta. Cosa sono le zone scure?",['Aria nei tessuti','Anatomia normale','Cuscinetti adiposi sollevati','Artefatto da movimento'],2,"Cuscinetti sollevati = versamento. Il posteriore, in un gomito sano a 90°, non si vede: qui c'è una frattura del capitello radiale."]]},
+{id:'colonna',t:['Colonna','vertebrale'],d:"Cervicale e lombare: proiezioni, lati e un reperto da riconoscere.",q:[
+ ['q3_cll',PD,'facile',"Colonna cervicale. Che proiezione è?",['AP','Obliqua','Laterale','Bocca aperta'],2,"Corpi di profilo e spinosi dietro: è la laterale, la più importante nel trauma."],
+ ['q3_lap','Couraco, Wikimedia Commons (CC BY-SA 3.0)','facile',"Marker R a sinistra dello schermo. Va rifatta?",['No, è corretto','Sì, lato sbagliato','Solo in PA è giusto','Dipende dal paziente'],0,"La lastra si guarda come un paziente di fronte: la sua destra è alla tua sinistra."],
+ ['q3_od',PD,'media',"Bocca aperta. Cosa si studia?",['La mandibola','I denti','I seni mascellari','Il dente di C2'],3,"Si apre la bocca per togliere i denti di mezzo e vedere il dente di C2 e l'articolazione C1–C2."],
+ ['q3_c7',PD,'tecnico',"Cervicale laterale. Quante vertebre vedi?",['7, tutte','6: C7 è coperta','5','8'],1,"Le spalle coprono C7: lastra incompleta. Si rifà con le spalle in basso o con la proiezione del nuotatore."],
+ ['q3_ost','Couraco, Wikimedia Commons (CC BY-SA 3.0)','tecnico',"Lombare, 56 anni. Cosa c'è sul bordo anteriore del corpo?",['Frattura','Ernia del disco','Osteofita','Artefatto'],2,"Un «becco» osseo sul bordo del corpo: segno dell'età. L'ernia in RX non si vede."]]}
+];
+const SOON=[['Posizionamento 3D','Novità',"Il paziente in 3D per ogni proiezione: giralo, guarda da dove arriva il raggio e cosa deve toccare il detettore."],['Quiz RM','Risonanza',"Sicurezza in sala, T1 contro T2, artefatti da metallo. La prima serie dopo il video sulle chiavi."],['Nuovi distretti','Atlante',"Polso, piede, addome e altre proiezioni: un distretto alla volta."],['Ripasso RX in PDF','Gratis',"Tutte le proiezioni dell'Atlante in un PDF da stampare o tenere sul telefono."],['Quiz TC','Tomografia',"Finestre, mezzo di contrasto e le prime anatomie in sezione."]];
+const LV={facile:['Facile','grn'],media:['Media','yel'],tecnico:['Da tecnico','pink']};
+const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+{const v=D.find(d=>d.id==='torace').views[0],show=['Trachea','Bottone aortico','Margine sinistro del cuore'];v.pts.forEach(([n,x,y,c],i)=>{const p=document.createElement('button');p.className='ping';p.setAttribute('aria-label',n);p.onclick=()=>{document.querySelectorAll('#heroScan .ping').forEach(e=>{e.classList.toggle('on',e===p);if(e!==p&&e.dataset.tmp){e.innerHTML='';delete e.dataset.tmp}});if(!p.querySelector('b')){p.dataset.tmp=1;p.innerHTML=`<b class="${x/v.w>.6?'r':''}">${E(n.replace('Margine sinistro del cuore','Cuore'))}</b>`}};p.style.left=x/v.w*100+'%';p.style.top=y/v.h*100+'%';p.style.background=C[CAT[c][1]];p.style.setProperty('--d',i*.35+'s');if(show.includes(n))p.innerHTML=`<b class="${x/v.w>.6?'r':''}">${n.replace('Margine sinistro del cuore','Cuore')}</b>`;$('#heroScan').append(p)})}
+const tile=d=>`<a class="tile" href="#${d.id}"><span class="tag">${d.views.length} ${d.views.length>1?'proiezioni':'proiezione'}</span><img loading="lazy" src="img/${d.cover}.jpg" alt=""><div><h3>${d.t.join(' ')}</h3><small>${d.views.reduce((a,v)=>a+v.pts.length,0)} strutture</small></div></a>`;
+const soonTile=n=>`<div class="tile soon"><span class="tag">In arrivo</span><div style="aspect-ratio:4/3;display:grid;place-items:center;font-family:Anton;font-size:40px;color:var(--line)">${n.toUpperCase()}</div><div><h3>${n}</h3><small>Presto</small></div></div>`;
+const grouped=()=>GR.map(([g,ids])=>`<h3 class="grp">${g}</h3><div class="grid">${ids.map(id=>tile(D.find(d=>d.id===id))).join('')}</div>`).join('');
+$('#homeGrid').innerHTML=grouped();
+$('#atlasGrid').innerHTML=grouped();
+$('#qGrid').innerHTML=QZ.map(q=>`<div class="qcard${q.ex?' ex':''}">${q.ex?'<span class="excl">Esclusivo del sito</span>':''}<h3>${q.t[0]}<span style="color:var(--cy);display:block">${q.t[1]}</span></h3><p>${q.d}</p><div class="lv">${['facile','media','tecnico'].map(k=>`<i style="color:var(--${LV[k][1]});border-color:var(--${LV[k][1]})">${LV[k][0]}</i>`).join('')}</div><a class="btn" href="#quiz-${q.id}">Inizia · ${q.q.length} domande</a></div>`).join('')+
+ D.map(d=>`<div class="qcard"><h3>Trova la struttura<span style="color:var(--cy);display:block">${d.t.join(' ')}</span></h3><p>Ti diamo un nome, tu lo tocchi sulla lastra.</p><a class="btn ghost" href="#${d.id}" data-find="1">Gioca</a></div>`).join('')+
+ `<div class="qcard soon"><h3>Quiz RM<span style="color:var(--cy);display:block">In arrivo</span></h3><p>Sicurezza in risonanza, sequenze e artefatti.</p></div>`;
+$('#soonGrid').innerHTML=SOON.map(([t,s,d])=>`<div class="qcard"><h3>${t}<span style="color:var(--cy);display:block">${s}</span></h3><p>${d}</p></div>`).join('')+`<div class="qcard"><h3>Non perderle<span style="color:var(--cy);display:block">Seguici</span></h3><p>Ogni settimana nuove lastre e nuovi casi su TikTok.</p><a class="btn" href="https://www.tiktok.com/@radlab.it">TikTok @radlab.it</a></div>`;
+
+/* case files */
+const CF=[
+ {n:'010',from:'2026-12-23',t:['77 anni.','La lastra sembra ok.'],img:'cf_anca',w:658,h:722,cr:'Mikael Häggström, Wikimedia Commons (CC0)',real:"Caso reale: storia e lastre pubblicate dall'autore con il consenso della paziente.",
+  story:"Caduta in casa, la mattina stessa. Dolore all'anca a ogni movimento.",ask:"Tocca dove vedi il problema",tg:[[285,262,9]],
+  dx:['Frattura del collo','del femore'],dxt:"Lievemente impattata, quasi invisibile. La conferma è arrivata dalla TC.",
+  segni:["Uno «scalino» dove la testa incontra il collo del femore","Lo stesso punto anche nella laterale","Impattata: i frammenti sono incastrati, a volte si cammina ancora","Lastra dubbia con dolore e caduta: TC o RM"],
+  tec:[['AP bacino + anca','si confronta con il lato sano'],["Non ruotare l'arto",'se sospetti una frattura, non forzare'],['Laterale assiale',"fascio orizzontale, l'arto resta fermo"],['Tutto il collo','testa, collo e grande trocantere dentro']],
+  dopo:"La paziente è stata operata: due chiodi tengono ferma la frattura.",dopoImg:'cf_anca_pins'},
+ {n:'009',t:['16 anni.','Caduto con lo skate.'],img:'cf_fat',w:542,h:615,cr:'J. Heilman, Wikimedia Commons (CC BY-SA 4.0)',real:"Lastra reale. La storia è un esempio costruito per la didattica.",
+  story:"Gomito gonfio, non riesce a stenderlo. L'osso sembra sano.",ask:"Tocca dove vedi il segno",tg:[[495,285,11],[322,258,11]],
+  dx:['Segno del','cuscinetto adiposo'],dxt:"Il grasso del gomito è sollevato: dentro l'articolazione c'è liquido.",
+  segni:["Cuscinetto anteriore sollevato «a vela»","Posteriore visibile: in un gomito sano a 90° non si vede","Gomito a 90°: serve per leggerlo","Si tratta come una frattura, anche se la linea non si vede"],
+  tec:[['Laterale vera',"gomito a 90°, pollice verso l'alto"],['Epicondili sovrapposti','troclea e capitello in cerchi concentrici'],['Non forzare','se non si flette, si adatta il fascio'],['Tessuti molli','esposizione che fa vedere anche il grasso']],
+  dopo:"Immobilizzazione e controllo dopo 7–10 giorni: spesso la frattura compare dopo."},
+ {n:'008',t:['19 anni.','Pugno contro il muro.'],img:'cf_boxer',w:780,h:1104,cr:'Hellerhoff, Wikimedia Commons (CC BY-SA 3.0)',real:"Lastra reale. La storia è un esempio costruito per la didattica.",
+  story:"Ha colpito il muro con il pugno chiuso. La mano è gonfia.",ask:"Tocca dove vedi il problema",tg:[[615,675,10]],
+  dx:['Frattura','del pugile'],dxt:"Collo del 5° metacarpo, sotto il mignolo. La testa si piega verso il palmo.",
+  segni:["Linea al collo, subito sotto la nocca","Testa piegata verso il palmo","Nocca del mignolo «sparita»","Controlla anche il 4° metacarpo"],
+  tec:[['Mano PA + obliqua + laterale','tre proiezioni, non una sola'],['Laterale vera','serve per misurare quanto è piegata la testa'],['Non forzare le dita','la mano è gonfia: si adatta il fascio'],['Includi il polso','dalle dita fino al carpo']],
+  dopo:"Se è poco piegata: doccia o tutore per 3–4 settimane. Se il dito si accavalla chiudendo il pugno: intervento."},
+ {n:'007',t:['72 anni.','Scivola in cucina.'],img:'cf_colles',w:1280,h:1414,cr:'Lucien Monfils, Wikimedia Commons (CC BY-SA 4.0)',real:"Lastra reale. La storia è un esempio costruito per la didattica.",
+  story:"È caduta sulla mano aperta, per riflesso. Il polso è gonfio.",ask:"Tocca dove vedi il problema",tg:[[430,748,9],[1000,690,9]],
+  dx:['Frattura','di Colles'],dxt:"Radio distale, a 2–3 cm dal polso, con il frammento spostato verso il dorso.",
+  segni:["Linea trasversale sul radio, sopra il polso","In laterale: rottura verso il dorso","Guarda sempre la stiloide ulnare","Spostata? Deformità «a forchetta»"],
+  tec:[['PA + laterale del polso','sempre due proiezioni a 90°'],['Non forzare il polso','si adatta il fascio, non la paziente'],['Laterale: radio e ulna sovrapposti','senza, la rottura dorsale sfugge'],['Includi il terzo distale',"dell'avambraccio, con tutto il polso"]],
+  dopo:"Se spostata si riduce e si ingessa per 4–6 settimane, con lastra di controllo. Se instabile o dentro l'articolazione: intervento."}
+];
+const today=new Date().toISOString().slice(0,10),open_=c=>!c.from||today>=c.from;
+const caseTile=c=>`<a class="tile cf" href="#caso-${c.n}"><span class="tag">Case Files #${c.n}</span>${open_(c)?'':`<span class="lock">Esce su TikTok il ${c.from.slice(8)}/${c.from.slice(5,7)}<br>poi arriva qui</span>`}<img loading="lazy" src="img/${c.img}.jpg" alt=""><div><h3>${c.t[0]}</h3><small>${c.t[1]}</small></div></a>`;
+$('#caseGrid').innerHTML=CF.map(caseTile).join('');
+$('#homeCases').innerHTML=CF.filter(open_).slice(0,3).map(caseTile).join('');
+function openCase(c){const P=$('#case');
+ if(!open_(c)){P.innerHTML=`<a class="back" href="#casi">← Tutti i casi</a><div class="dx"><h2>Case Files #${c.n}<span>in arrivo</span></h2><p>Esce prima su TikTok il ${c.from.slice(8)}/${c.from.slice(5,7)}, poi arriva qui.</p></div>`;return}
+ P.innerHTML=`<a class="back" href="#casi">← Tutti i casi</a><div class="kick">CASE FILES #${c.n}</div><h1>${c.t[0]}<span>${c.t[1]}</span></h1><p class="story">${E(c.story)}</p>
+ <div class="ask"><b>${E(c.ask)}</b><button class="btn ghost" id="cShow">Mostra la risposta</button></div>
+ <div class="cimg" id="cImg" style="max-width:calc(70vh * ${c.w/c.h})"><img src="img/${c.img}.jpg" alt="Radiografia del caso ${c.n}"></div>
+ <div class="src">RX: ${E(c.cr)} · ${E(c.real)}</div><div class="fb" id="cFb" style="margin-top:10px;font-weight:800"></div>
+ <div class="reveal" id="cRev"><div class="dx"><h2>${c.dx[0]}<span>${c.dx[1]}</span></h2><p>${E(c.dxt)}</p></div>
+ <div class="cgrid"><article><h3>I segni</h3><ol>${c.segni.map(x=>`<li>${E(x)}</li>`).join('')}</ol></article><article><h3>Cosa fa il tecnico</h3><ul>${c.tec.map(([a,b])=>`<li><b>${E(a)}:</b> ${E(b)}</li>`).join('')}</ul></article><article><h3>Cosa succede dopo</h3><p style="margin:0;color:var(--mute)">${E(c.dopo)}</p>${c.dopoImg?`<img src="img/${c.dopoImg}.jpg" alt="Lastra dopo l'intervento" style="width:100%;border-radius:12px;margin-top:12px;border:1px solid var(--line)">`:''}</article></div>
+ <div class="pills"><a class="btn" href="https://www.tiktok.com/@radlab.it">Altri casi su TikTok</a><a class="btn ghost" href="#casi">Tutti i Case Files</a></div></div>`;
+ const I=$('#cImg');let done=0;
+ const show=()=>{I.querySelectorAll('.ring').forEach(e=>e.remove());c.tg.forEach(([x,y,r])=>I.insertAdjacentHTML('beforeend',`<span class="ring" style="left:${x/c.w*100}%;top:${y/c.h*100}%;width:${r*2}%"></span>`));$('#cRev').classList.add('on');$('#cShow').style.display='none'};
+ I.onclick=e=>{if(done)return;done=1;const r=I.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
+  I.insertAdjacentHTML('beforeend',`<span class="mark" style="left:${x}%;top:${y}%"></span>`);
+  const hit=c.tg.some(([tx,ty,rr])=>Math.hypot(x-tx/c.w*100,(y-ty/c.h*100)*r.height/r.width)<rr*1.4);
+  $('#cFb').textContent=hit?'Esatto: è proprio lì.':'Non qui: guarda il cerchio.';$('#cFb').style.color=hit?'var(--grn)':'var(--pink)';show();$('#cRev').scrollIntoView({behavior:'smooth',block:'start'})};
+ $('#cShow').onclick=()=>{done=1;show()}}
+
+$('#stats').innerHTML=[[D.length,'distretti'],[D.reduce((a,d)=>a+d.views.length,0),'proiezioni'],[D.reduce((a,d)=>a+d.views.reduce((b,v)=>b+v.pts.length,0),0),'strutture da toccare'],[QZ.reduce((a,q)=>a+q.q.length,0),'domande'],[CF.filter(c=>!c.from||new Date().toISOString().slice(0,10)>=c.from).length,'Case Files']].map(([n,l])=>`<div>${n}<small>${l}</small></div>`).join('');
+/* crediti */
+{const set=new Set();D.forEach(d=>d.views.forEach(v=>set.add(v.cr)));QZ.forEach(q=>q.q.forEach(x=>set.add(x[1])));CF.forEach(c=>set.add(c.cr));
+ $('#credits').innerHTML=[...set].map(x=>x.replace(/, modificata$/,'').replace(/^J\. /,'James ')).filter((x,i,a)=>a.indexOf(x)===i).sort().map(x=>`<li>${E(x)}</li>`).join('')}
+
+/* ripasso */
+const ptag=k=>{k=k.toLowerCase();if(/^(ll|laterale)/.test(k))return'laterale';if(/^(ap|mortaio|bocca)/.test(k))return'ap';if(/^pa/.test(k))return'pa';if(/^grashey/.test(k))return'grashey';if(k==='y')return' y';return null};
+const rows=D.flatMap(d=>d.exec.filter(e=>!/fatta bene|Errori|Nel bambino/i.test(e[0])).map(e=>{const ctrl=(d.exec.find(x=>/fatta bene/i.test(x[0]))||[0,[]])[1].filter(([k])=>{const t=ptag(k);return!t||e[0].toLowerCase().includes(t)});return{d,name:e[0],pos:e[1].filter(x=>!/Raggio|Distanza/.test(x[0])),ray:e[1].filter(x=>/Raggio|Distanza/.test(x[0])).map(x=>x[1]).join(' · '),ctrl}}));
+const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);const sh=d=>D.filter(x=>x.t[0]===d.t[0]).length>1?d.t.join(' '):d.t[0];let rD='';$('#rChips').innerHTML=`<button data-d="" class="on">Tutti</button>`+D.map(d=>`<button data-d="${d.id}">${E(sh(d))}</button>`).join('');
+$('#rChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;rD=b.dataset.d;$('#rChips').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawR()};
+const drawR=()=>{const q=$('#rSearch').value.trim().toLowerCase();const txt=r=>(r.d.t.join(' ')+r.name+JSON.stringify(r.pos)+r.ray+JSON.stringify(r.ctrl)).toLowerCase();
+ $('#rBody').innerHTML=rows.filter(r=>(!rD||r.d.id===rD)&&(!q||txt(r).includes(q))).map(r=>`<article class="rc"><header><h3><small>${E(sh(r.d))}</small>${E(r.name)}</h3><a href="#${r.d.id}">Apri la lastra →</a></header>${r.ray?`<div class="ray"><b>Raggio</b><span>${E(cap(r.ray))}</span></div>`:''}<div><h4>Posizione</h4><ul>${r.pos.map(([a,b])=>`<li>${a==='Posizione'?E(cap(b)):`<b>${E(a)}:</b> ${E(b)}`}</li>`).join('')}</ul></div>${r.ctrl.length?`<div><h4>Controlli</h4><ul class="ok">${r.ctrl.map(([a,b])=>`<li><b>${E(a)}:</b> ${E(b)}</li>`).join('')}</ul></div>`:''}</article>`).join('')||'<p style="color:var(--mute)">Nessun risultato.</p>'};
+$('#rSearch').addEventListener('input',drawR);drawR();
+
+/* distretto */
+let cur=null,vi=0,sel=-1,find=null;const V=$('#viewer');
+function openDist(d,startFind){cur=d;vi=0;sel=-1;stopFind();
+ $('#dTitle').innerHTML=`${d.t[0]}<span>${d.t[1]}</span>`;$('#dIntro').textContent=d.intro;
+ $('#dTabs').innerHTML=d.views.length>1?d.views.map((v,i)=>`<button data-i="${i}">${v.n}</button>`).join(''):'';
+ $('#eCards').innerHTML=d.exec.map(([h,l])=>`<article><h4>${h}</h4><ul>${l.map(([a,b])=>`<li><b>${a}:</b> ${b}</li>`).join('')}</ul></article>`).join('');
+ $('#eNote').innerHTML=d.note?`<div class="note">${d.note}</div>`:'';
+ drawView();if(startFind)startFindMode()}
+function drawView(){const v=cur.views[vi];
+ [...$('#dTabs').children].forEach((b,i)=>b.classList.toggle('on',i===vi));
+ $('#vImg').src=`img/${v.img}.jpg`;$('#vImg').alt=`Radiografia ${cur.t.join(' ')}, ${v.n}`;
+ $('#vCredit').textContent='RX: '+v.cr;V.style.maxWidth=`calc(78vh * ${v.w/v.h})`;
+ V.querySelectorAll('.dot,.lab,.mark').forEach(e=>e.remove());
+ v.pts.forEach((p,i)=>{const [n,x,y,c]=p,col=C[CAT[c][1]],L=x/v.w*100,T=y/v.h*100;
+  V.insertAdjacentHTML('beforeend',`<button class="dot" data-i="${i}" style="left:${L}%;top:${T}%;--c:${col}" aria-label="${E(n)}"></button><span class="lab" data-i="${i}" style="left:${L}%;top:${T}%;--c:${col}">${E(n)}</span>`)});
+ const cats=[...new Set(v.pts.map(p=>p[3]))];$('#vLegend').innerHTML=cats.map(c=>`<span><i style="background:${C[CAT[c][1]]}"></i>${CAT[c][0]}</span>`).join('');
+ $('#iList').innerHTML=v.pts.map((p,i)=>`<li><button data-i="${i}"><i style="background:${C[CAT[p[3]][1]]}"></i>${E(p[0])}</button></li>`).join('');
+ sel=-1;$('#iName').textContent='Tocca un punto';$('#iText').textContent='Ogni punto sulla lastra è una struttura. Toccalo, oppure scegli dalla lista.';$('#iText').className='hint';
+ if(find)nextFind(true)}
+function pick(i){const v=cur.views[vi];sel=i;const p=v.pts[i];
+ V.querySelectorAll('.dot,.lab').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));
+ $('#iList').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+ $('#iName').textContent=p[0];$('#iText').textContent=p[4];$('#iText').className=''}
+$('#dTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){vi=+b.dataset.i;drawView()}});
+$('#iList').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
+$('#tAll').addEventListener('click',()=>{const on=V.classList.toggle('all');$('#tAll').classList.toggle('on',on);$('#tAll').setAttribute('aria-pressed',on)});
+V.addEventListener('click',e=>{const b=e.target.closest('.dot');
+ if(find){const r=V.getBoundingClientRect(),v=cur.views[vi],t=v.pts[find.order[find.k]],x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100,tx=t[1]/v.w*100,ty=t[2]/v.h*100;
+  const d=Math.hypot(x-tx,(y-ty)*r.height/r.width);if(find.done)return;find.done=1;
+  V.insertAdjacentHTML('beforeend',`<span class="mark" style="left:${x}%;top:${y}%"></span>`);
+  const dot=V.querySelector(`.dot[data-i="${find.order[find.k]}"]`);dot.classList.add('show','on');
+  const ok=d<7;if(ok)find.score++;$('#fFb').textContent=ok?'Esatto!':'Non qui: il punto giusto è quello che lampeggia.';$('#fFb').className='fb '+(ok?'ok':'ko');
+  setTimeout(()=>nextFind(),ok?900:1700);return}
+ if(b)pick(+b.dataset.i)});
+function startFindMode(){V.classList.add('find');V.classList.remove('all');$('#tAll').classList.remove('on');$('#infoBox').style.display='none';$('#findBox').classList.add('on');
+ const n=cur.views[vi].pts.length;find={order:[...Array(n).keys()].sort(()=>Math.random()-.5),k:-1,score:0};nextFind();V.scrollIntoView({behavior:'smooth',block:'center'})}
+function nextFind(reset){V.querySelectorAll('.mark').forEach(e=>e.remove());V.querySelectorAll('.dot').forEach(e=>e.classList.remove('show','on'));
+ if(reset){const n=cur.views[vi].pts.length;find={order:[...Array(n).keys()].sort(()=>Math.random()-.5),k:-1,score:0}}
+ find.k++;find.done=0;const tot=find.order.length;$('#fBar').style.width=(find.k/tot*100)+'%';$('#fFb').textContent='';
+ if(find.k>=tot){$('#fQ').textContent=`${find.score}/${tot}`;$('#fFb').className='fb ok';$('#fFb').textContent=find.score===tot?'Da tecnico vero.':find.score>=tot*.6?'Ci sei quasi. Riprova per il punteggio pieno.':'Ripassa con i punti e riprova.';find.done=1;$('#fSkip').textContent='Rigioca';return}
+ $('#fSkip').textContent='Salta';$('#fQ').textContent=cur.views[vi].pts[find.order[find.k]][0]}
+function stopFind(){find=null;V.classList.remove('find');V.querySelectorAll('.mark').forEach(e=>e.remove());$('#infoBox').style.display='';$('#findBox').classList.remove('on')}
+$('#tFind').addEventListener('click',()=>find?(stopFind(),drawView()):startFindMode());
+$('#fSkip').addEventListener('click',()=>{if(find.k>=find.order.length)nextFind(true);else{find.done=1;nextFind()}});
+$('#fStop').addEventListener('click',()=>{stopFind();drawView()});
+
+/* quiz */
+let qs=null;
+function openQuiz(q){qs={q,i:0,score:0,ans:null};drawQ()}
+function drawQ(){const {q,i}=qs,P=$('#play');
+ if(i>=q.q.length){const s=qs.score,n=q.q.length;P.innerHTML=`<div class="end"><div class="big">${s}/${n}</div><h3>${s===n?'Da tecnico vero.':s>=3?'Ci sei quasi.':'Salva e rifallo tra una settimana.'}</h3><p>Quiz ${E(q.t.join(' '))}</p><div class="cta"><button class="btn" id="again">Rifai il quiz</button><a class="btn ghost" href="#quiz">Altri quiz</a></div></div>`;$('#again').onclick=()=>openQuiz(q);return}
+ const [img,cr,lv,txt,opts,ok,why,pt]=q.q[i];
+ const fig=pt?`<div class="pf" style="max-width:calc(440px * ${pt[0]/pt[1]})"><img src="img/${img}.jpg" alt="Radiografia della domanda ${i+1}"><span class="ring" style="left:${pt[2]/pt[0]*100}%;top:${pt[3]/pt[1]*100}%"></span></div>`:`<img src="img/${img}.jpg" alt="Radiografia della domanda ${i+1}">`;
+ P.innerHTML=`<a class="back" href="#quiz">← Tutti i quiz</a><div class="top"><span>Domanda ${i+1} di ${q.q.length}</span><span style="color:var(--${LV[lv][1]})">${LV[lv][0]}</span></div><div class="bar"><i style="width:${i/q.q.length*100}%"></i></div><figure>${fig}<figcaption>RX: ${E(cr)}</figcaption></figure><h3>${E(txt)}</h3><div class="opts">${opts.map((o,j)=>`<button data-j="${j}"><b>${'ABCD'[j]}</b>${E(o)}</button>`).join('')}</div><div id="why"></div>`;
+ P.querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(!b||qs.ans!==null)return;const j=+b.dataset.j;qs.ans=j;if(j===ok)qs.score++;
+  P.querySelectorAll('.opts button').forEach((x,k)=>{x.classList.toggle('ok',k===ok);x.classList.toggle('ko',k===j&&j!==ok)});
+  $('#why').innerHTML=`<div class="why"><b>${j===ok?'Giusto.':'Risposta: '+'ABCD'[ok]+'.'}</b> ${E(why)}</div><div style="margin-top:14px;text-align:right"><button class="btn" id="nx">${i+1<q.q.length?'Avanti':'Vedi il punteggio'}</button></div>`;
+  $('#nx').onclick=()=>{qs.i++;qs.ans=null;drawQ();scrollTo({top:0,behavior:'smooth'})};$('#nx').focus({preventScroll:true})}}
+
+/* routing on plain #names */
+let wantFind=false;document.addEventListener('click',e=>{const a=e.target.closest('a[data-find]');wantFind=!!a});
+function route(){const h=location.hash.slice(1)||'home';let v='home',sec='';
+ const d=D.find(x=>x.id===h),q=QZ.find(x=>'quiz-'+x.id===h),cs=CF.find(x=>'caso-'+x.n===h);
+ if(cs){v='caso';sec='casi';openCase(cs)}else if(d){v='dist';sec='atlante';openDist(d,wantFind)}else if(q){v='play';sec='quiz';openQuiz(q)}else if(['atlante','casi','quiz','ripasso','in-arrivo','info'].includes(h)){v=sec=h}
+ wantFind=false;
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.s===sec));
+ if(!find)scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
