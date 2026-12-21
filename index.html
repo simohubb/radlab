@@ -636,7 +636,31 @@ const CF=[
   dx:['Frattura','di Colles'],dxt:"Radio distale, a 2–3 cm dal polso, con il frammento spostato verso il dorso.",
   segni:["Linea trasversale sul radio, sopra il polso","In laterale: rottura verso il dorso","Guarda sempre la stiloide ulnare","Spostata? Deformità «a forchetta»"],
   tec:[['PA + laterale del polso','sempre due proiezioni a 90°'],['Non forzare il polso','si adatta il fascio, non la paziente'],['Laterale: radio e ulna sovrapposti','senza, la rottura dorsale sfugge'],['Includi il terzo distale',"dell'avambraccio, con tutto il polso"]],
-  dopo:"Se spostata si riduce e si ingessa per 4–6 settimane, con lastra di controllo. Se instabile o dentro l'articolazione: intervento."}
+  dopo:"Se spostata si riduce e si ingessa per 4–6 settimane, con lastra di controllo. Se instabile o dentro l'articolazione: intervento."},
+ {n:'006',t:['25 anni.','Si alza dal letto.'],img:'cf_spalla',w:358,h:541,cr:'Mikael Häggström, Wikimedia Commons (CC0)',real:"Lastra reale. La storia è un esempio costruito per la didattica.",
+  story:"Dolore fortissimo alla spalla. Tiene il braccio fermo e non lo muove.",ask:"Tocca dove vedi il problema",tg:[[201,225,20]],
+  dx:['Lussazione anteriore','di spalla'],dxt:"La testa dell'omero è uscita dalla glenoide, in avanti e in basso.",
+  segni:["Testa fuori dalla glenoide: non c'è più lo spazio articolare normale","Più in basso e più al centro: scivola verso il torace","Sotto la coracoide: la posizione tipica della lussazione anteriore","Dopo, cerca le lesioni: Hill-Sachs sulla testa, Bankart sulla glenoide"],
+  tec:[['AP di spalla','braccio come lo tiene il paziente'],['Proiezione Y','dice se la testa è davanti o dietro'],['RX dopo la riduzione','testa in sede? fratture associate?'],['Non ruotare il braccio','si muove il paziente, non il braccio']],
+  dopo:"Il medico riduce la lussazione e si rifà subito la lastra. Poi tutore e fisioterapia; nei giovani tende a rilussarsi, e l'ortopedico valuta se serve l'intervento."},
+ {n:'005',t:['61 anni.','Scivolata sul ghiaccio.'],img:'cf_caviglia',w:358,h:549,cr:'Hellerhoff, Wikimedia Commons (CC BY-SA 4.0)',real:"Lastra reale. La storia è un esempio costruito per la didattica.",
+  story:"Piede girato, gonfiore al malleolo esterno.",ask:"Tocca dove vedi il problema",tg:[[81,175,14]],
+  dx:['Frattura del','malleolo laterale'],dxt:"Il perone si rompe all'altezza della sindesmosi: è una Weber B, la più comune.",
+  segni:["Rima obliqua che taglia il perone in diagonale","Corticale interrotta: il bordo esterno fa uno scalino","Appena sopra la linea articolare, a livello della sindesmosi","Weber A sotto, B a livello, C sopra la sindesmosi"],
+  tec:[['AP','gamba estesa, piede a 90°'],['Mortaio','AP con rotazione interna di 15–20°'],['Laterale','includi la base del 5° metatarso'],['Non forzare il piede','si muove il paziente, non il piede']],
+  dopo:"Decide l'ortopedico in base alla stabilità: se stabile tutore o gesso, se instabile placca e viti. Poi RX di controllo."},
+ {n:'004',t:['22 anni.','Caduto con lo snowboard.'],img:'cf_scafoide',w:770,h:593,cr:'Gilo1969, Wikimedia Commons (CC BY 3.0)',real:"Lastra reale. La storia è un esempio costruito per la didattica.",
+  story:"Caduto sulla mano aperta. Dolore alla tabacchiera anatomica.",ask:"Tocca dove vedi il problema",tg:[[359,184,7]],
+  dx:['Frattura','dello scafoide'],dxt:"Lo scafoide è il più fratturato del carpo: tipico dopo una caduta sulla mano aperta.",
+  segni:["Rima di frattura: una linea scura che attraversa lo scafoide","Corticale interrotta: il contorno dell'osso si spezza","Due frammenti: polo prossimale e polo distale separati","Può non vedersi nella prima lastra"],
+  tec:[['PA con deviazione ulnare','allunga lo scafoide'],['Obliqua a 45°','polso semipronato'],['Laterale vera','proiezione laterale del polso'],['Lastra negativa ma dolore?','segnalalo: si ripete o si fa TC/RM']],
+  dopo:"Si immobilizza il polso. Se la frattura è spostata o non guarisce, l'ortopedico valuta l'intervento."},
+ {n:'003',t:['83 anni.','Caduta in casa.'],img:'cf_femore',w:758,h:582,cr:'Hellerhoff, Wikimedia Commons (CC BY-SA 4.0)',real:"Lastra reale. La storia è un esempio costruito per la didattica.",
+  story:"Non riesce ad alzarsi. Gamba accorciata e ruotata verso l'esterno.",ask:"Tocca dove vedi il problema",tg:[[621,271,7]],
+  dx:['Frattura del','collo femorale'],dxt:"Frattura mediale, dentro la capsula articolare: la tipica dell'anziano dopo una caduta.",
+  segni:["Linea di Shenton interrotta rispetto al lato sano","Collo accorciato: confrontalo con l'altro lato","Rima di frattura: la continuità del collo si interrompe","Gamba accorciata e extraruotata già dal letto"],
+  tec:[['Sposta il paziente con il telo','mai facendolo alzare'],['AP del bacino + AP dell\'anca','si confronta con il lato sano'],['Laterale a raggio orizzontale','cross-table: l\'arto non si muove'],['Mai intraruotare l\'arto','né fare la laterale a rana']],
+  dopo:"Quasi sempre si opera, il prima possibile: chiodi o protesi in base al tipo di frattura e all'età."}
 ];
 const today=new Date().toISOString().slice(0,10),open_=c=>!c.from||today>=c.from;
 const caseTile=c=>`<a class="tile cf" href="#caso-${c.n}"><span class="tag">Case Files #${c.n}</span>${open_(c)?'':`<span class="lock">Esce su TikTok il ${c.from.slice(8)}/${c.from.slice(5,7)}<br>poi arriva qui</span>`}<img loading="lazy" src="img/${c.img}.jpg" alt=""><div><h3>${c.t[0]}</h3><small>${c.t[1]}</small></div></a>`;
