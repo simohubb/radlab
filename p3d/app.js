@@ -225,4 +225,4 @@ export async function mount(el,opt){const EN=opt.lang==='en',base=opt.base||'p3d
  function loop(t){if(!run)return;requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||.016);last=t;if(step(dt))dirty=3;if(dirty>0){dirty--;draw()}}
  new ResizeObserver(()=>{sync();dirty=3}).observe(el);oc.addEventListener('change',()=>dirty=3);
  requestAnimationFrame(loop);
- return{PROJ,go,view,pause(){run=false},play(){if(!run){run=true;last=performance.now();requestAnimationFrame(loop)}},shot(){step(5);step(5);draw()},_:{body,get,cam,oc,U}}}
+ return{PROJ,go,view,pause(){run=false},play(){if(!run){run=true;last=performance.now();requestAnimationFrame(loop)}},shot(){step(5);step(5);draw()},_:{body,get,cam,oc,U,sc,ren,pivot,beam,eq,T}}}
